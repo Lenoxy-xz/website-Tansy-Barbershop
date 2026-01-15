@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Layanan - Tansy</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200");
+        background-size: cover;
+        background-attachment: fixed;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content-wrap">
+      <nav>
+        <div class="logo">Tansy</div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="layanan.html">Layanan</a>
+          <a href="booking.html">Booking</a>
+          <a href="antrean.html">Antrean</a>
+          <a href="kontak.html">Kontak</a>
+        </div>
+      </nav>
+      <div class="container">
+        <h2 style="text-align: center; color: var(--gold)">
+          DAFTAR LAYANAN PRESTIGE
+        </h2>
+        <div
+          id="service-list"
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+          "
+        ></div>
+      </div>
+    </div>
+    <footer>
+      <p>&copy; 2026 <span>Tansy Barbershop</span></p>
+    </footer>
+    <script>
+      const services = [
+        { n: "Haircut", p: 25000, t: "20 Menit", img: "haircut.jpg" },
+        { n: "Cream Bath", p: 100000, t: "45 Menit", img: "creambath.jpg" },
+        { n: "Smoothing", p: 250000, t: "2 Jam", img: "smoothing.jpg" },
+        { n: "Perming", p: 200000, t: "2 Jam", img: "permingg.jpg" },
+        {
+          n: "Coloring",
+          p: 50000,
+          t: "30 Menit",
+          img: "coloring.jpg",
+        },
+      ];
+      let html = "";
+      services.forEach((s) => {
+        html += `<div class="card"><img src="${
+          s.img
+        }" style="width:100%; height:180px; object-fit:cover; border-radius:4px;"><h3 style="color:var(--gold);">${
+          s.n
+        }</h3><p>Rp ${s.p.toLocaleString(
+          "id-ID"
+        )}</p><a href="booking.html" class="btn-gold" style="width:100%; box-sizing:border-box;">PILIH</a></div>`;
+      });
+      document.getElementById("service-list").innerHTML = html;
+    </script>
+  </body>
+</html>

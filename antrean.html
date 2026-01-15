@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Daftar Antrean - Tansy</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)),
+          url("historybackground.jpg");
+        background-size: cover;
+        background-attachment: fixed;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content-wrap">
+      <nav>
+        <div class="logo">Tensy</div>
+        <div class="nav-links">
+          <a href="index.html">Home</a><a href="layanan.html">Layanan</a
+          ><a href="booking.html">Booking</a><a href="antrean.html">Antrean</a>
+          <a href="kontak.html">Kontak</a>
+        </div>
+      </nav>
+      <div class="container">
+        <h2 style="color: var(--gold); text-align: center">
+          LIVE DAFTAR ANTREAN
+        </h2>
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Layanan</th>
+              <th>Jam</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tabelAntrean"></tbody>
+        </table>
+      </div>
+    </div>
+    <footer>
+      <p>&copy; 2026 <span>Tansy Barbershop</span></p>
+    </footer>
+    <script>
+      const antrean = JSON.parse(localStorage.getItem("antrean")) || [];
+      const tabel = document.getElementById("tabelAntrean");
+      if (antrean.length === 0) {
+        tabel.innerHTML =
+          '<tr><td colspan="5" style="text-align:center;">Belum ada antrean hari ini.</td></tr>';
+      } else {
+        antrean.forEach((item, index) => {
+          tabel.innerHTML += `<tr><td>#${index + 1}</td><td>${
+            item.nama
+          }</td><td>${item.layanan}</td><td>${
+            item.jam
+          }</td><td style="color:var(--gold);">${item.status}</td></tr>`;
+        });
+      }
+    </script>
+  </body>
+</html>

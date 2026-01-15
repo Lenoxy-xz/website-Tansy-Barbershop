@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)),
+          url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=1200");
+        background-size: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content-wrap">
+      <nav>
+        <div class="logo">Tansy</div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="layanan.html">Layanan</a>
+          <a href="booking.html">Booking</a>
+          <a href="antrean.html">Antrean</a>
+          <a href="kontak.html">Kontak</a>
+          <a
+            href="login.html"
+            class="btn-gold"
+            style="padding: 8px 15px; color: black"
+            >Admin</a
+          >
+        </div>
+      </nav>
+
+      <div
+        style="
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 70vh;
+        "
+      >
+        <div class="card" style="width: 350px">
+          <h2 style="color: var(--gold)">ADMIN LOGIN</h2>
+          <input type="email" id="email" placeholder="Email" />
+          <input type="password" id="pass" placeholder="Password" />
+          <button class="btn-gold" style="width: 100%" onclick="check()">
+            MASUK
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 <span>Tansy Barbershop</span></p>
+    </footer>
+
+    <script>
+      function check() {
+        if (
+          document.getElementById("email").value ===
+            "fazriherdiansyh@gmail.com" &&
+          document.getElementById("pass").value === "13juli2006"
+        ) {
+          window.location.href = "admin.html";
+        } else {
+          alert("Akses Ditolak!");
+        }
+      }
+    </script>
+  </body>
+</html>

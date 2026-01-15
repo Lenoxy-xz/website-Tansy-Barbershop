@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Booking - Tansy</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=1200");
+        background-size: cover;
+        background-attachment: fixed;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content-wrap">
+      <nav>
+        <div class="logo">Tansy</div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="layanan.html">Layanan</a>
+          <a href="booking.html">Booking</a>
+          <a href="antrean.html">Antrean</a>
+          <a href="kontak.html">Kontak</a>
+        </div>
+      </nav>
+      <div class="container">
+        <div class="card" style="max-width: 450px; margin: auto">
+          <h2 style="color: var(--gold); text-align: center">RESERVASI</h2>
+          <form id="formBooking">
+            <label>Nama Lengkap</label>
+            <input type="text" id="nama" required />
+
+            <label>Layanan</label>
+            <select id="layanan" required>
+              <option value="Haircut">Haircut (Rp 25.000)</option>
+              <option value="Cream Bath">Cream Bath (Rp 100.000)</option>
+              <option value="Smoothing">Smoothing (Rp 250.000)</option>
+              <option value="Perming">Perming (Rp 200.000)</option>
+              <option value="Coloring">Coloring (Rp 50.000)</option>
+            </select>
+
+            <label>Jam Datang</label>
+            <input type="time" id="jam" required />
+
+            <div
+              style="
+                background: rgba(212, 175, 55, 0.1);
+                padding: 15px;
+                border-radius: 4px;
+                margin-bottom: 20px;
+                border: 1px dashed var(--gold);
+                text-align: center;
+              "
+            >
+              <p style="margin: 0; font-size: 0.9rem; color: var(--gold)">
+                Pembayaran via DANA:
+              </p>
+              <h3 style="margin: 5px 0; letter-spacing: 1px">0812-3456-2323</h3>
+              <p style="margin: 0; font-size: 0.8rem; opacity: 0.8">
+                Tansy Barbershop
+              </p>
+            </div>
+
+            <label>Unggah Bukti Pembayaran</label>
+            <input
+              type="file"
+              id="bukti"
+              accept="image/*"
+              required
+              style="padding: 8px"
+            />
+
+            <button
+              type="submit"
+              class="btn-gold"
+              style="width: 100%; margin-top: 10px"
+            >
+              BOOKING SEKARANG
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <p>&copy; 2026 <span>Tansy Barbershop</span></p>
+    </footer>
+
+    <script>
+      document
+        .getElementById("formBooking")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const fileInput = document.getElementById("bukti");
+          const reader = new FileReader();
+
+          reader.onload = function () {
+            const data = {
+              nama: document.getElementById("nama").value,
+              jam: document.getElementById("jam").value,
+              layanan: document.getElementById("layanan").value,
+              bukti: reader.result, // Menyimpan file gambar sebagai Base64
+              status: "Menunggu",
+            };
+
+            let antrean = JSON.parse(localStorage.getItem("antrean")) || [];
+            antrean.push(data);
+            localStorage.setItem("antrean", JSON.stringify(antrean));
+
+            alert("Booking Berhasil! Silakan cek daftar antrean.");
+            window.location.href = "antrean.html";
+          };
+
+          if (fileInput.files[0]) {
+            reader.readAsDataURL(fileInput.files[0]);
+          }
+        });
+    </script>
+  </body>
+</html>
